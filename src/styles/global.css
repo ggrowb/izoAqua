@@ -1,0 +1,375 @@
+@import "tailwindcss";
+
+@theme {
+  --color-abyss: #06111B;
+  --color-surface: #0B1B2B;
+  --color-card: #102438;
+  --color-card-elevated: #142D45;
+  --color-aqua: #00D4FF;
+  --color-aqua-soft: #67E8F9;
+  --color-teal: #14B8A6;
+  --color-ice: #F0F7FC;
+  --color-muted: #94B0C7;
+
+  --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  color-scheme: dark;
+  --bg-abyss: #06111B;
+  --bg-surface: #0B1B2B;
+  --bg-card: #102438;
+  --accent-aqua: #00D4FF;
+  --accent-teal: #14B8A6;
+  --text-primary: #F0F7FC;
+  --text-muted: #94B0C7;
+  --border-grid: rgba(0, 212, 255, 0.16);
+  --border-strong: rgba(0, 212, 255, 0.36);
+  --header-height: 4.75rem;
+}
+
+html {
+  background-color: var(--bg-abyss);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  scrollbar-gutter: stable;
+  scroll-padding-top: calc(var(--header-height) + 1.25rem);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  margin: 0;
+  min-block-size: 100dvh;
+  background-color: var(--bg-abyss);
+  color: var(--text-primary);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Blueprint technical lab grid background */
+.hydro-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(0, 212, 255, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 212, 255, 0.055) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.hydro-radial-glow {
+  background-image:
+    radial-gradient(ellipse 65% 45% at 72% 18%, rgba(0, 212, 255, 0.14), transparent 70%),
+    radial-gradient(ellipse 50% 40% at 15% 82%, rgba(20, 184, 166, 0.1), transparent 70%);
+}
+
+/* Fluid typography adhering to WCAG 1.4.4 (max <= 2.5 * min) */
+.display-hero {
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 1.4rem + 3.2vw, 4.25rem);
+  line-height: 1.06;
+  letter-spacing: -0.03em;
+  font-weight: 700;
+}
+
+.display-section {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 1.25rem + 1.8vw, 2.85rem);
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  font-weight: 700;
+}
+
+.tech-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent-aqua);
+}
+
+/* Canonical visually-hidden utility (Modern Web Guidance) */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+.skip-link:focus-visible {
+  position: fixed;
+  inset-block-start: 0.75rem;
+  inset-inline-start: 0.75rem;
+  z-index: 100;
+  padding: 0.75rem 1.25rem;
+  background-color: var(--accent-aqua);
+  color: var(--bg-abyss);
+  font-weight: 700;
+  border-radius: 0.5rem;
+  text-decoration: none;
+  box-shadow: 0 10px 30px rgba(0, 212, 255, 0.35);
+}
+
+/* High-contrast accessible focus ring (WCAG 2.4.7 / 1.4.11) */
+:where(a:any-link, button, summary, input, select, textarea, [tabindex="0"]):focus-visible {
+  outline: 2px solid var(--accent-aqua);
+  outline-offset: 3px;
+}
+
+/* Scroll Progress Hairline (Modern Web Guidance: Scroll-Driven Animation + fallback) */
+.scroll-progress-bar {
+  position: fixed;
+  inset-block-start: 0;
+  inset-inline: 0;
+  block-size: 2px;
+  background: linear-gradient(90deg, var(--accent-teal), var(--accent-aqua));
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  z-index: 60;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    @keyframes izo-grow-progress {
+      from {
+        transform: scaleX(0);
+      }
+      to {
+        transform: scaleX(1);
+      }
+    }
+
+    .scroll-progress-bar {
+      animation: izo-grow-progress auto linear;
+      animation-timeline: scroll(block root);
+    }
+  }
+
+  /* Scroll-driven progressive reveal (never leaves content hidden when unsupported/reduced) */
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    @keyframes izo-reveal-up {
+      from {
+        opacity: 0.15;
+        transform: translateY(22px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .scroll-reveal {
+      animation: izo-reveal-up linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 28%;
+    }
+  }
+}
+
+/* Container queries for component-driven bento cards */
+.bento-card-shell {
+  container: service-card / inline-size;
+}
+
+@container service-card (inline-size > 460px) {
+  .bento-card-inner {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: start;
+    gap: 1.5rem;
+  }
+}
+
+/* Technical Card Surface */
+.lab-panel {
+  background: linear-gradient(160deg, rgba(16, 36, 56, 0.88), rgba(11, 27, 43, 0.94));
+  border: 1px solid var(--border-grid);
+  transition: border-color 0.22s ease, box-shadow 0.22s ease, background-color 0.22s ease;
+}
+
+.lab-panel-interactive:hover {
+  border-color: var(--border-strong);
+  box-shadow: 0 14px 40px -18px rgba(0, 212, 255, 0.28);
+}
+
+/* Native <dialog> modal best practices (Modern Web Guidance) */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  background: rgba(3, 9, 15, 0.78);
+  backdrop-filter: blur(8px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+dialog.izo-modal {
+  margin: auto;
+  padding: 0;
+  inline-size: min(44rem, calc(100dvw - 2rem));
+  max-block-size: min(86dvh, 46rem);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  border: 1px solid var(--border-strong);
+  border-radius: 1rem;
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.65);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog.izo-modal {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+    transition:
+      opacity 0.2s ease-out,
+      transform 0.2s ease-out,
+      display 0.2s ease-out,
+      overlay 0.2s ease-out;
+    transition-behavior: allow-discrete;
+  }
+
+  dialog.izo-modal[open] {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
+  @starting-style {
+    dialog.izo-modal[open] {
+      opacity: 0;
+      transform: translateY(10px) scale(0.98);
+    }
+  }
+}
+
+/* Mobile Navigation Drawer <dialog> */
+dialog.izo-drawer {
+  inset: 0;
+  inset-inline-start: auto;
+  margin: 0;
+  padding: 0;
+  inline-size: min(22rem, 86dvw);
+  block-size: 100dvh;
+  max-inline-size: none;
+  max-block-size: none;
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  border: 0;
+  border-inline-start: 1px solid var(--border-strong);
+}
+
+/* Native <details> / <summary> accordion */
+details.izo-faq {
+  border: 1px solid var(--border-grid);
+  border-radius: 0.875rem;
+  background: rgba(16, 36, 56, 0.55);
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+details.izo-faq[open] {
+  border-color: var(--border-strong);
+  background: rgba(16, 36, 56, 0.88);
+}
+
+details.izo-faq > summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.25rem 1.5rem;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.05rem;
+  color: var(--text-primary);
+  min-block-size: 3.5rem;
+}
+
+details.izo-faq > summary::-webkit-details-marker {
+  display: none;
+}
+
+details.izo-faq > summary::after {
+  content: '+';
+  font-family: var(--font-mono);
+  font-size: 1.25rem;
+  line-height: 1;
+  color: var(--accent-aqua);
+  flex-shrink: 0;
+  inline-size: 1.75rem;
+  block-size: 1.75rem;
+  display: grid;
+  place-items: center;
+  border-radius: 0.375rem;
+  border: 1px solid var(--border-grid);
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+details.izo-faq[open] > summary::after {
+  content: '−';
+  background-color: rgba(0, 212, 255, 0.14);
+}
+
+/* Accessible Form Controls (Modern Web Guidance) */
+.izo-input {
+  inline-size: 100%;
+  min-block-size: 3rem;
+  padding: 0.75rem 1rem;
+  font: inherit;
+  font-size: max(1rem, 1em);
+  color: var(--text-primary);
+  background-color: rgba(6, 17, 27, 0.85);
+  border: 1px solid rgba(148, 176, 199, 0.35);
+  border-radius: 0.625rem;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.izo-input::placeholder {
+  color: rgba(148, 176, 199, 0.65);
+}
+
+.izo-input:hover {
+  border-color: rgba(0, 212, 255, 0.5);
+}
+
+.izo-input:focus-visible {
+  border-color: var(--accent-aqua);
+  outline: 2px solid var(--accent-aqua);
+  outline-offset: 2px;
+}
+
+.izo-input:user-invalid,
+.izo-input[aria-invalid='true'] {
+  border-color: #FB7185;
+}
+
+/* Subgrid support for aligned card rows */
+.subgrid-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+  gap: 1.25rem;
+}
+
+.subgrid-card {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+}
+
+/* Reference pill rail */
+.ref-chip-grid {
+  display: flex;
+  flex-wrap: wrap;
+  flex-wrap: balance;
+  gap: 0.625rem;
+}

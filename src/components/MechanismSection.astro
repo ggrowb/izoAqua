@@ -1,0 +1,70 @@
+---
+import { Picture } from 'astro:assets';
+import crystallizeDiagram from '../assets/canva/crystallize-diagram.png';
+import { MECHANISM_STEPS } from '../data/izoaqua';
+---
+
+<section
+  id="teknoloji"
+  aria-labelledby="mechanism-heading"
+  class="relative bg-surface/60 py-20 lg:py-28"
+>
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="grid gap-10 lg:grid-cols-12 lg:items-center">
+      <!-- Left 7 cols: Bespoke Canva Crystallization Technical Diagram -->
+      <div class="lg:col-span-7">
+        <figure class="lab-panel overflow-hidden rounded-2xl p-2.5 sm:p-3">
+          <div class="overflow-hidden rounded-xl border border-aqua/15 bg-abyss">
+            <Picture
+              src={crystallizeDiagram}
+              formats={['avif', 'webp']}
+              widths={[640, 1024, 1600]}
+              sizes="(max-width: 1024px) 100vw, 58vw"
+              alt="İzoAqua 202 nano-kristalize koruma kesit şeması: işlemsiz betonda kapiler su sızıntısı ile İzoAqua 202 uygulanmış betonda kılcal gözeneklerde kristal büyümesi ve su buharı geçirgenliği karşılaştırması"
+              loading="lazy"
+              class="block h-auto w-full"
+            />
+          </div>
+          <figcaption class="flex flex-wrap items-center justify-between gap-2 px-3 pt-3 pb-1 font-mono text-xs text-muted">
+            <span>Şema A–A: İzoAqua 202 Nano-Kristalize Beton Koruma Mekanizması</span>
+            <span class="text-aqua">SUYA KAPALI · BUHARA AÇIK</span>
+          </figcaption>
+        </figure>
+      </div>
+
+      <!-- Right 5 cols: 3-Step Technical Breakdown -->
+      <div class="lg:col-span-5">
+        <p class="tech-eyebrow">TEKNİK ÇALIŞMA PRENSİBİ · NANO-KRİSTALİZASYON</p>
+        <h2 id="mechanism-heading" class="display-section mt-3 text-ice">
+          Yüzeyi Kaplamaz, Betonun Kendi Yapısını Su Geçirmez Kılar
+        </h2>
+        <p class="mt-4 text-base leading-relaxed text-muted">
+          Geleneksel film tabakalı kaplamalar UV ve sıcaklık farklarıyla çatlayıp soyulabilir.
+          İzoAqua’nın yerli Ar-Ge kristalize teknolojisi betonun içine işleyerek kalıcı bir bariyer
+          kurar.
+        </p>
+
+        <ol class="mt-8 space-y-4">
+          {
+            MECHANISM_STEPS.map((item) => (
+              <li class="lab-panel scroll-reveal rounded-xl p-5">
+                <div class="flex items-start gap-4">
+                  <span class="grid size-10 shrink-0 place-items-center rounded-lg border border-aqua/35 bg-abyss font-mono text-sm font-bold text-aqua">
+                    {item.step}
+                  </span>
+                  <div>
+                    <div class="flex flex-wrap items-center gap-2">
+                      <h3 class="font-display text-lg font-bold text-ice">{item.title}</h3>
+                    </div>
+                    <p class="mt-1 font-mono text-[0.72rem] text-teal">{item.metric}</p>
+                    <p class="mt-2 text-sm leading-relaxed text-muted">{item.description}</p>
+                  </div>
+                </div>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>

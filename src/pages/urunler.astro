@@ -1,0 +1,361 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { PRODUCTS, COMPANY } from '../data/izoaqua';
+import { withBase } from '../utils/paths';
+---
+
+<BaseLayout
+  title="Ürün Kataloğu (202 · 101 · 303) | İzoAqua Su Yalıtımı"
+  description="İzoAqua yerli Ar-Ge su yalıtım ürünleri: İzoAqua 202 kristalize beton yüzey yalıtımı, İzoAqua 101 şeffaf doğal taş su itici ve İzoAqua 303 beton içi sıvı kristalize katkı teknik verileri ve sarfiyat hesaplayıcı."
+  canonicalPath="/urunler/"
+>
+  <!-- Technical Catalog Header -->
+  <section class="hydro-grid-bg hydro-radial-glow relative border-b border-aqua/15 pt-14 pb-16 lg:pt-20 lg:pb-24">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <nav aria-label="İçerik yolu" class="mb-6">
+        <ol class="flex items-center gap-2 font-mono text-xs text-muted">
+          <li><a href={withBase('/')} class="hover:text-aqua">Ana Sayfa</a></li>
+          <li aria-hidden="true">/</li>
+          <li aria-current="page" class="text-aqua">Ürün Kataloğu</li>
+        </ol>
+      </nav>
+
+      <div class="max-w-3xl">
+        <p class="tech-eyebrow">YERLİ AR-GE ÜRETİM SERİSİ · ANKARA</p>
+        <h1 id="icerik" tabindex="-1" class="display-hero mt-3 text-ice">
+          İzoAqua Teknik Ürün Kataloğu
+        </h1>
+        <p class="mt-5 text-base leading-relaxed text-muted sm:text-lg">
+          30+ malzeme ve ürün çeşidimizin çekirdeğini oluşturan üç ana nano-kristalize ve hidrofobik
+          formülasyonun doğrulanmış teknik parametreleri, uygulama şartları ve sarfiyat hesaplayıcısı.
+        </p>
+
+        <div class="mt-7 flex flex-wrap gap-3">
+          {
+            PRODUCTS.map((p) => (
+              <a
+                href={`#urun-${p.id}`}
+                class="inline-flex min-h-11 items-center gap-2 rounded-full border border-aqua/30 bg-surface/80 px-4 py-2 font-mono text-xs font-medium text-ice transition-colors hover:border-aqua hover:text-aqua"
+              >
+                <span class="text-aqua">{p.id}</span>
+                <span>{p.name}</span>
+              </a>
+            ))
+          }
+          <a
+            href="#sarfiyat-hesaplayici"
+            class="inline-flex min-h-11 items-center gap-2 rounded-full bg-aqua px-5 py-2 font-mono text-xs font-semibold text-abyss transition-colors hover:bg-aqua-soft"
+          >
+            <span>Sarfiyat Hesaplayıcı ↓</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Detailed Product Sections -->
+  <section aria-label="Ürün teknik detayları" class="bg-abyss py-16 lg:py-24">
+    <div class="mx-auto max-w-7xl space-y-12 px-4 sm:px-6 lg:px-8">
+      {
+        PRODUCTS.map((product) => (
+          <article
+            id={`urun-${product.id}`}
+            class="lab-panel scroll-reveal rounded-2xl p-6 sm:p-8 lg:p-10"
+          >
+            <div class="grid gap-8 lg:grid-cols-12">
+              <div class="lg:col-span-6">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="rounded-md bg-aqua/15 px-3 py-1 font-mono text-xs font-semibold text-aqua">
+                    {product.code}
+                  </span>
+                  <span class="rounded-md border border-teal/30 bg-teal/10 px-3 py-1 font-mono text-xs text-teal">
+                    {product.category}
+                  </span>
+                </div>
+
+                <h2 class="mt-4 font-display text-2xl font-bold text-ice sm:text-3xl">
+                  {product.name} — {product.shortTitle}
+                </h2>
+                <p class="mt-3 text-base leading-relaxed text-muted">{product.summary}</p>
+
+                <h3 class="mt-6 font-mono text-xs font-semibold tracking-wider text-aqua uppercase">
+                  Öne Çıkan Avantajlar
+                </h3>
+                <ul class="mt-3 space-y-2.5" role="list">
+                  {product.highlights.map((h) => (
+                    <li class="flex items-start gap-3 text-sm text-ice/90">
+                      <span
+                        class="mt-0.5 grid size-5 shrink-0 place-items-center rounded border border-aqua/30 bg-aqua/10 font-mono text-[0.65rem] text-aqua"
+                        aria-hidden="true"
+                      >
+                        ✓
+                      </span>
+                      <span>{h}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                {product.caution && (
+                  <div class="mt-6 rounded-xl border border-amber-400/35 bg-amber-400/10 p-4 text-xs leading-relaxed text-amber-100">
+                    <strong class="font-mono text-amber-300 uppercase">Önemli Kısıt:</strong>{' '}
+                    {product.caution}
+                  </div>
+                )}
+              </div>
+
+              <div class="lg:col-span-6">
+                <div class="rounded-xl border border-aqua/20 bg-abyss/80 p-5 sm:p-6">
+                  <h3 class="border-b border-aqua/15 pb-3 font-mono text-xs font-semibold tracking-wider text-aqua uppercase">
+                    Teknik Değerler ({product.code})
+                  </h3>
+                  <dl class="mt-3 divide-y divide-aqua/10">
+                    {product.specs.map((spec) => (
+                      <div class="grid gap-1 py-3 sm:grid-cols-12 sm:gap-4">
+                        <dt class="font-mono text-xs text-muted sm:col-span-5">{spec.label}</dt>
+                        <dd class="font-mono text-sm font-medium text-ice sm:col-span-7">
+                          {spec.value}
+                        </dd>
+                      </div>
+                    ))}
+                  </dl>
+
+                  <div class="mt-5 rounded-lg border border-aqua/15 bg-surface/70 p-4">
+                    <h4 class="font-mono text-[0.72rem] tracking-wider text-teal uppercase">
+                      Uygulama Koşulları
+                    </h4>
+                    <ul class="mt-2 space-y-1.5 text-xs leading-relaxed text-muted">
+                      {product.usageNotes.map((note) => (
+                        <li>• {note}</li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <div class="mt-5 flex flex-wrap gap-3">
+                    <a
+                      href={withBase('/#iletisim')}
+                      class="inline-flex min-h-11 items-center justify-center rounded-full bg-aqua px-5 py-2.5 text-sm font-semibold text-abyss hover:bg-aqua-soft"
+                    >
+                      Keşif &amp; Fiyat Teklifi İste
+                    </a>
+                    <a
+                      href={COMPANY.whatsappUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="inline-flex min-h-11 items-center justify-center rounded-full border border-aqua/30 px-4 py-2.5 font-mono text-xs text-ice hover:border-aqua hover:text-aqua"
+                    >
+                      WhatsApp Teknik Danışma
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- Interactive Verified Consumption / Dosage Calculator -->
+  <section
+    id="sarfiyat-hesaplayici"
+    aria-labelledby="calc-heading"
+    class="border-t border-aqua/15 bg-surface/75 py-20 lg:py-24"
+  >
+    <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+      <div class="text-center">
+        <p class="tech-eyebrow">TEKNİK HESAPLAMA ARACI · GERÇEK SARFİYAT DEĞERLERİ</p>
+        <h2 id="calc-heading" class="display-section mt-3 text-ice">
+          İzoAqua Sarfiyat ve Dozaj Hesaplayıcı
+        </h2>
+        <p class="mx-auto mt-3 max-w-2xl text-sm text-muted sm:text-base">
+          Resmi teknik verilerimize göre tahmini malzeme ihtiyacınızı hesaplayın. Kesin metraj,
+          yüzey emiciliği kontrolü sonrası ücretsiz keşif ile belirlenir.
+        </p>
+      </div>
+
+      <div class="lab-panel mt-10 rounded-2xl p-6 sm:p-8">
+        <div class="grid gap-6 md:grid-cols-2">
+          <div>
+            <fieldset>
+              <legend class="mb-2.5 text-sm font-semibold text-ice">Ürün Seçimi</legend>
+              <div class="space-y-2.5">
+                <label
+                  for="calc-202"
+                  class="flex min-h-12 cursor-pointer items-center gap-3 rounded-xl border border-aqua/25 bg-abyss/80 px-4 py-3 text-sm text-ice hover:border-aqua/60"
+                >
+                  <input
+                    type="radio"
+                    id="calc-202"
+                    name="calc-product"
+                    value="202"
+                    checked
+                    class="size-4 accent-[#00D4FF]"
+                  />
+                  <span>
+                    <strong class="font-mono text-aqua">202</strong> — Beton Yüzey (1 L ≈ 3–4 m²)
+                  </span>
+                </label>
+
+                <label
+                  for="calc-101"
+                  class="flex min-h-12 cursor-pointer items-center gap-3 rounded-xl border border-aqua/25 bg-abyss/80 px-4 py-3 text-sm text-ice hover:border-aqua/60"
+                >
+                  <input
+                    type="radio"
+                    id="calc-101"
+                    name="calc-product"
+                    value="101"
+                    class="size-4 accent-[#00D4FF]"
+                  />
+                  <span>
+                    <strong class="font-mono text-aqua">101</strong> — Doğal Taş (1 L ≈ 5–10 m²)
+                  </span>
+                </label>
+
+                <label
+                  for="calc-303"
+                  class="flex min-h-12 cursor-pointer items-center gap-3 rounded-xl border border-aqua/25 bg-abyss/80 px-4 py-3 text-sm text-ice hover:border-aqua/60"
+                >
+                  <input
+                    type="radio"
+                    id="calc-303"
+                    name="calc-product"
+                    value="303"
+                    class="size-4 accent-[#00D4FF]"
+                  />
+                  <span>
+                    <strong class="font-mono text-aqua">303</strong> — Beton Katkısı (min. 3 kg/m³)
+                  </span>
+                </label>
+              </div>
+            </fieldset>
+
+            <div class="mt-5">
+              <label for="calc-amount" id="calc-amount-label" class="mb-1.5 block text-sm font-medium text-ice">
+                Uygulama Alanı (m²)
+              </label>
+              <input
+                type="text"
+                inputmode="decimal"
+                id="calc-amount"
+                value="100"
+                aria-describedby="calc-hint"
+                class="izo-input font-mono"
+              />
+              <p id="calc-hint" class="mt-2 text-xs text-muted">
+                Yüzey emiciliğine bağlı olarak 1 L ≈ 3–4 m² sarfiyat baz alınır.
+              </p>
+            </div>
+          </div>
+
+          <div class="flex flex-col justify-between rounded-xl border border-aqua/25 bg-abyss/85 p-6">
+            <div>
+              <p class="font-mono text-xs tracking-wider text-aqua uppercase">TAHMİNİ İHTİYAÇ</p>
+              <output
+                id="calc-result"
+                for="calc-amount"
+                class="mt-3 block font-display text-3xl font-bold text-ice sm:text-4xl"
+              >
+                25 – 34 L
+              </output>
+              <p id="calc-pack" class="mt-2 font-mono text-xs text-teal">
+                Önerilen sistem: İzoAqua 202 (Kullanıma hazır, maks. 5 bar tek kat)
+              </p>
+              <p id="calc-note" class="mt-4 text-xs leading-relaxed text-muted">
+                Tam kürlenme minimum 72 saattir. Gözle görülür yapısal çatlaklar uygulama öncesi
+                tamir harcı ile kapatılmalıdır.
+              </p>
+            </div>
+
+            <div class="mt-6 border-t border-aqua/15 pt-4">
+              <a
+                id="calc-wa-link"
+                href={COMPANY.whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex min-h-11 w-full items-center justify-center rounded-full bg-aqua px-5 py-2.5 text-sm font-semibold text-abyss hover:bg-aqua-soft"
+              >
+                Bu Hesapla WhatsApp’tan Teklif Al
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const radios = document.querySelectorAll<HTMLInputElement>('input[name="calc-product"]');
+  const amountInput = document.getElementById('calc-amount') as HTMLInputElement | null;
+  const amountLabel = document.getElementById('calc-amount-label');
+  const hintEl = document.getElementById('calc-hint');
+  const resultEl = document.getElementById('calc-result');
+  const packEl = document.getElementById('calc-pack');
+  const noteEl = document.getElementById('calc-note');
+  const waLink = document.getElementById('calc-wa-link') as HTMLAnchorElement | null;
+
+  const updateCalc = () => {
+    if (!amountInput || !amountLabel || !hintEl || !resultEl || !packEl || !noteEl || !waLink) return;
+    const selected =
+      (document.querySelector('input[name="calc-product"]:checked') as HTMLInputElement | null)?.value ?? '202';
+    const raw = parseFloat(amountInput.value.replace(',', '.'));
+    const val = Number.isFinite(raw) && raw > 0 ? raw : 0;
+
+    if (selected === '202') {
+      amountLabel.textContent = 'Uygulama Alanı (m²)';
+      hintEl.textContent = 'Resmi teknik veri: 1 L ≈ 3–4 m² (yüzey emiciliğine bağlı).';
+      if (val <= 0) {
+        resultEl.textContent = '0 L';
+      } else {
+        const low = Math.ceil(val / 4);
+        const high = Math.ceil(val / 3);
+        resultEl.textContent = low === high ? `${low} L` : `${low} – ${high} L`;
+      }
+      packEl.textContent = 'İzoAqua 202 · Kullanıma hazır, maks. 5 bar tek kat püskürtme';
+      noteEl.textContent =
+        'Ortam sıcaklığı +5 °C üzeri olmalıdır. Tam kürlenme minimum 72 saattir. İçme suyu depolarında kullanılmaz.';
+      waLink.href = `https://wa.me/905348860963?text=${encodeURIComponent(
+        `Merhaba İzoAqua, yaklaşık ${val} m² alan için İzoAqua 202 (${resultEl.textContent}) hakkında bilgi ve teklif almak istiyorum.`,
+      )}`;
+    } else if (selected === '101') {
+      amountLabel.textContent = 'Doğal Taş / Cephe Alanı (m²)';
+      hintEl.textContent = 'Resmi teknik veri: 1 L ≈ 5–10 m² (5 L ve 20 L bidon ambalaj).';
+      if (val <= 0) {
+        resultEl.textContent = '0 L';
+      } else {
+        const low = Math.ceil(val / 10);
+        const high = Math.ceil(val / 5);
+        resultEl.textContent = low === high ? `${low} L` : `${low} – ${high} L`;
+      }
+      packEl.textContent = 'İzoAqua 101 · 5 L / 20 L bidon · Yoğunluk 1,00 g/cm³';
+      noteEl.textContent =
+        'Mermer, traverten, granit, kumtaşı, tuğla, Ytong ve kiremit yüzeylerde rengi bozmadan şeffaf koruma sağlar.';
+      waLink.href = `https://wa.me/905348860963?text=${encodeURIComponent(
+        `Merhaba İzoAqua, yaklaşık ${val} m² doğal taş/cephe için İzoAqua 101 (${resultEl.textContent}) hakkında teklif almak istiyorum.`,
+      )}`;
+    } else {
+      amountLabel.textContent = 'Beton Hacmi (m³)';
+      hintEl.textContent = 'Resmi teknik veri: Çimento ağırlığının %1’i (min. 3 kg/m³ · 5 kg / 20 kg ambalaj).';
+      const minKg = Math.ceil(val * 3);
+      resultEl.textContent = val <= 0 ? '0 kg' : `Min. ${minKg} kg`;
+      const drums20 = Math.floor(minKg / 20);
+      const rem = minKg - drums20 * 20;
+      const drums5 = Math.ceil(rem / 5);
+      const packSummary =
+        val <= 0
+          ? '5 kg / 20 kg ambalaj seçenekleri'
+          : `Tahmini ambalaj: ${drums20 > 0 ? `${drums20}×20 kg` : ''}${drums20 > 0 && drums5 > 0 ? ' + ' : ''}${drums5 > 0 ? `${drums5}×5 kg` : ''}`;
+      packEl.textContent = `İzoAqua 303 · ${packSummary}`;
+      noteEl.textContent =
+        'Sıvı formu sayesinde topaklanma yapmaz, negatif ve pozitif yüksek hidrostatik basınca dayanım ve donatı koruması sağlar.';
+      waLink.href = `https://wa.me/905348860963?text=${encodeURIComponent(
+        `Merhaba İzoAqua, yaklaşık ${val} m³ beton için İzoAqua 303 (${resultEl.textContent}) hakkında bilgi ve teklif almak istiyorum.`,
+      )}`;
+    }
+  };
+
+  radios.forEach((r) => r.addEventListener('change', updateCalc));
+  amountInput?.addEventListener('input', updateCalc);
+  updateCalc();
+</script>

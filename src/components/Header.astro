@@ -1,0 +1,217 @@
+---
+import { COMPANY } from '../data/izoaqua';
+import { withBase } from '../utils/paths';
+
+const pathname = Astro.url.pathname;
+const isProductsPage = pathname.includes('/urunler');
+
+const navItems = [
+  { label: 'Teknoloji', href: withBase('/#teknoloji'), active: false },
+  { label: 'Ürünler', href: withBase('/urunler/'), active: isProductsPage },
+  { label: 'Uygulamalar', href: withBase('/#uygulamalar'), active: false },
+  { label: 'Referanslar', href: withBase('/#referanslar'), active: false },
+  { label: 'SSS', href: withBase('/#sss'), active: false },
+  { label: 'İletişim', href: withBase('/#iletisim'), active: false },
+];
+---
+
+<header class="sticky top-0 z-40 border-b border-aqua/15 bg-abyss/85 backdrop-blur-md">
+  <div class="mx-auto flex h-[4.75rem] max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+    <!-- Brand Mark -->
+    <a
+      href={withBase('/')}
+      class="group inline-flex min-h-11 items-center gap-3 rounded-lg pr-2 text-ice no-underline"
+    >
+      <span
+        class="grid size-10 place-items-center rounded-xl border border-aqua/30 bg-surface shadow-[0_0_24px_-6px_rgba(0,212,255,0.45)] transition-colors group-hover:border-aqua/60"
+        aria-hidden="true"
+      >
+        <svg viewBox="0 0 32 32" class="size-6" fill="none">
+          <path
+            d="M16 4C16 4 7 13.8 7 19.8C7 24.881 11.0294 28.8 16 28.8C20.9706 28.8 25 24.881 25 19.8C25 13.8 16 4 16 4Z"
+            stroke="#00D4FF"
+            stroke-width="2"
+            stroke-linejoin="round"
+          />
+          <path
+            d="M16 11L21 18L16 24.2L11 18L16 11Z"
+            fill="#00D4FF"
+            fill-opacity="0.22"
+            stroke="#14B8A6"
+            stroke-width="1.5"
+            stroke-linejoin="round"
+          />
+          <circle cx="16" cy="18" r="2" fill="#00D4FF" />
+        </svg>
+      </span>
+      <span class="flex flex-col leading-none">
+        <span class="font-display text-xl font-bold tracking-tight text-ice">
+          İzo<span class="text-aqua">Aqua</span>
+        </span>
+        <span class="mt-0.5 font-mono text-[0.65rem] tracking-[0.14em] text-muted uppercase">
+          Hydro-Lab · Ankara
+        </span>
+      </span>
+    </a>
+
+    <!-- Primary Navigation -->
+    <nav aria-label="Ana menü" class="hidden lg:block">
+      <ul class="flex items-center gap-1">
+        {
+          navItems.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                aria-current={item.active ? 'page' : undefined}
+                class:list={[
+                  'inline-flex min-h-11 items-center rounded-lg px-3.5 py-2 text-sm font-medium transition-colors',
+                  item.active
+                    ? 'bg-aqua/12 text-aqua'
+                    : 'text-muted hover:bg-white/5 hover:text-ice',
+                ]}
+              >
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <!-- Actions -->
+    <div class="flex items-center gap-2.5">
+      <a
+        href={COMPANY.primaryPhoneHref}
+        class="hidden min-h-11 items-center gap-2 rounded-lg border border-aqua/20 bg-surface/80 px-3.5 py-2 font-mono text-xs font-medium text-ice transition-colors hover:border-aqua/50 hover:text-aqua xl:inline-flex"
+      >
+        <svg viewBox="0 0 20 20" class="size-4 text-aqua" fill="none" aria-hidden="true">
+          <path
+            d="M3.5 4.75A1.25 1.25 0 0 1 4.75 3.5h2.4c.58 0 1.09.4 1.22.97l.63 2.74a1.25 1.25 0 0 1-.52 1.32l-1.36.9a10.2 10.2 0 0 0 3.45 3.45l.9-1.36a1.25 1.25 0 0 1 1.32-.52l2.74.63c.57.13.97.64.97 1.22v2.4a1.25 1.25 0 0 1-1.25 1.25h-.5C8.5 16.5 3.5 11.5 3.5 5.25v-.5Z"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linejoin="round"
+          />
+        </svg>
+        <span>{COMPANY.primaryPhoneShort}</span>
+      </a>
+
+      <a
+        href={withBase('/#iletisim')}
+        class="hidden min-h-11 items-center justify-center rounded-full bg-aqua px-5 py-2.5 text-sm font-semibold text-abyss shadow-[0_0_24px_-4px_rgba(0,212,255,0.55)] transition-colors hover:bg-aqua-soft sm:inline-flex"
+      >
+        Ücretsiz Keşif
+      </a>
+
+      <button
+        type="button"
+        id="mobile-menu-open"
+        aria-label="Menüyü aç"
+        aria-expanded="false"
+        aria-controls="mobile-nav-drawer"
+        class="inline-flex size-11 items-center justify-center rounded-lg border border-aqua/25 bg-surface text-ice transition-colors hover:border-aqua/60 hover:text-aqua lg:hidden"
+      >
+        <svg viewBox="0 0 24 24" class="size-5" fill="none" aria-hidden="true">
+          <path
+            d="M4 7h16M4 12h16M4 17h16"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+          />
+        </svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- Native Modal Mobile Navigation Drawer (Modern Web Guidance) -->
+<dialog id="mobile-nav-drawer" class="izo-drawer" closedby="any" aria-label="Mobil navigasyon menüsü">
+  <div class="flex h-full flex-col justify-between p-6">
+    <div>
+      <div class="flex items-center justify-between border-b border-aqua/15 pb-4">
+        <span class="font-display text-lg font-bold text-ice">
+          İzo<span class="text-aqua">Aqua</span>
+        </span>
+        <button
+          type="button"
+          id="mobile-menu-close"
+          autofocus
+          aria-label="Menüyü kapat"
+          class="inline-flex size-11 items-center justify-center rounded-lg border border-aqua/25 bg-card text-ice hover:border-aqua"
+        >
+          <svg viewBox="0 0 24 24" class="size-5" fill="none" aria-hidden="true">
+            <path
+              d="M6 6l12 12M18 6L6 18"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+            />
+          </svg>
+        </button>
+      </div>
+
+      <nav aria-label="Mobil menü" class="mt-6">
+        <ul class="space-y-1">
+          {
+            navItems.map((item) => (
+              <li>
+                <a
+                  href={item.href}
+                  data-drawer-link
+                  class="flex min-h-12 items-center justify-between rounded-lg px-3.5 py-2.5 font-display text-base font-medium text-ice transition-colors hover:bg-aqua/10 hover:text-aqua"
+                >
+                  <span>{item.label}</span>
+                  <span class="font-mono text-xs text-aqua/70" aria-hidden="true">→</span>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+    </div>
+
+    <div class="space-y-3 border-t border-aqua/15 pt-5">
+      <a
+        href={COMPANY.primaryPhoneHref}
+        class="flex min-h-12 w-full items-center justify-center gap-2 rounded-xl border border-aqua/30 bg-card px-4 py-3 font-mono text-sm font-medium text-ice hover:border-aqua"
+      >
+        <span>{COMPANY.primaryPhoneDisplay}</span>
+      </a>
+      <a
+        href={COMPANY.whatsappUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-aqua px-4 py-3 text-sm font-semibold text-abyss hover:bg-aqua-soft"
+      >
+        <span>WhatsApp ile Keşif Talep Et</span>
+      </a>
+      <p class="text-center font-mono text-xs text-muted">
+        {COMPANY.hoursWeekday}
+      </p>
+    </div>
+  </div>
+</dialog>
+
+<script>
+  const drawer = document.getElementById('mobile-nav-drawer') as HTMLDialogElement | null;
+  const openBtn = document.getElementById('mobile-menu-open');
+  const closeBtn = document.getElementById('mobile-menu-close');
+
+  if (drawer && openBtn && closeBtn) {
+    openBtn.addEventListener('click', () => {
+      drawer.showModal();
+      openBtn.setAttribute('aria-expanded', 'true');
+    });
+
+    closeBtn.addEventListener('click', () => {
+      drawer.close();
+    });
+
+    drawer.addEventListener('close', () => {
+      openBtn.setAttribute('aria-expanded', 'false');
+    });
+
+    drawer.querySelectorAll('[data-drawer-link]').forEach((link) => {
+      link.addEventListener('click', () => drawer.close());
+    });
+  }
+</script>

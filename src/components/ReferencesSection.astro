@@ -1,0 +1,186 @@
+---
+import { COMPANY, VERIFIED_REFERENCES, CASE_STUDIES } from '../data/izoaqua';
+---
+
+<section
+  id="referanslar"
+  aria-labelledby="references-heading"
+  class="relative border-t border-aqua/15 bg-abyss py-20 lg:py-28"
+>
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <!-- Top Header + Verified Google Rating Card -->
+    <div class="grid gap-8 lg:grid-cols-12 lg:items-end">
+      <div class="lg:col-span-8">
+        <p class="tech-eyebrow">DOĞRULANMIŞ REFERANSLAR &amp; ANKARA VAKA ÇALIŞMALARI</p>
+        <h2 id="references-heading" class="display-section mt-3 text-ice">
+          150+ Tamamlanan Proje, Kamu ve Kurumsal Güven
+        </h2>
+        <p class="mt-4 max-w-2xl text-base text-muted">
+          Belediye tesislerinden sanayi fabrikalarına, konut sitelerinden iş merkezlerine kadar
+          sahada kanıtlanmış İzoAqua uygulamaları.
+        </p>
+      </div>
+
+      <div class="lg:col-span-4">
+        <a
+          href={COMPANY.mapsDirectionsUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="lab-panel lab-panel-interactive flex items-center justify-between gap-4 rounded-2xl p-5 no-underline"
+        >
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-display text-3xl font-bold text-ice">{COMPANY.googleRating}</span>
+              <span class="font-mono text-sm text-muted">/ 5</span>
+              <span class="ml-1 flex items-center gap-0.5 text-aqua" aria-hidden="true">
+                ★★★★★
+              </span>
+            </div>
+            <p class="mt-1 font-mono text-xs text-muted">
+              {COMPANY.googleReviewCount} Google Değerlendirmesi
+            </p>
+            <p class="mt-0.5 text-xs text-teal">Google Haritalar’da Doğrula →</p>
+          </div>
+          <span
+            class="grid size-12 shrink-0 place-items-center rounded-xl border border-aqua/30 bg-abyss font-mono text-sm font-bold text-aqua"
+            aria-hidden="true"
+          >
+            5.0
+          </span>
+        </a>
+      </div>
+    </div>
+
+    <!-- 16 Verified Corporate & Municipal References -->
+    <div class="mt-10 rounded-2xl border border-aqua/15 bg-surface/55 p-6 sm:p-7">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-aqua/15 pb-4">
+        <h3 class="font-mono text-xs font-semibold tracking-wider text-aqua uppercase">
+          Kurumsal &amp; Kamu Referansları ({VERIFIED_REFERENCES.length} Doğrulanmış Proje)
+        </h3>
+        <span class="font-mono text-xs text-muted">ANKARA · SAKARYA · ŞANLIURFA · ALANYA</span>
+      </div>
+      <ul class="ref-chip-grid mt-5" role="list">
+        {
+          VERIFIED_REFERENCES.map((refName) => (
+            <li class="rounded-lg border border-aqua/15 bg-abyss/80 px-3.5 py-2 text-sm font-medium text-ice/90">
+              {refName}
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <!-- Case Studies with Interactive Category Filter -->
+    <div class="mt-14" data-case-filter-root>
+      <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+        <h3 class="font-display text-2xl font-bold text-ice">
+          Öne Çıkan Ankara Vaka Çalışmaları
+        </h3>
+
+        <div role="group" aria-label="Vaka çalışması kategorisi" class="flex flex-wrap gap-2">
+          <button
+            type="button"
+            data-filter="all"
+            aria-pressed="true"
+            class="min-h-10 rounded-full border border-aqua bg-aqua/15 px-4 py-1.5 font-mono text-xs font-medium text-aqua transition-colors"
+          >
+            Tümü (6)
+          </button>
+          <button
+            type="button"
+            data-filter="teras"
+            aria-pressed="false"
+            class="min-h-10 rounded-full border border-aqua/20 bg-surface px-4 py-1.5 font-mono text-xs font-medium text-muted transition-colors hover:border-aqua/50 hover:text-ice"
+          >
+            Teras &amp; Çatı
+          </button>
+          <button
+            type="button"
+            data-filter="otopark"
+            aria-pressed="false"
+            class="min-h-10 rounded-full border border-aqua/20 bg-surface px-4 py-1.5 font-mono text-xs font-medium text-muted transition-colors hover:border-aqua/50 hover:text-ice"
+          >
+            Otopark &amp; Temel
+          </button>
+          <button
+            type="button"
+            data-filter="villa"
+            aria-pressed="false"
+            class="min-h-10 rounded-full border border-aqua/20 bg-surface px-4 py-1.5 font-mono text-xs font-medium text-muted transition-colors hover:border-aqua/50 hover:text-ice"
+          >
+            Villa &amp; Mermer
+          </button>
+        </div>
+      </div>
+
+      <p id="case-filter-status" class="visually-hidden" aria-live="polite"></p>
+
+      <div class="subgrid-cards mt-6">
+        {
+          CASE_STUDIES.map((study) => (
+            <article
+              data-case-card={study.category}
+              class="lab-panel lab-panel-interactive subgrid-card rounded-2xl p-6"
+            >
+              <div>
+                <div class="flex items-center justify-between gap-2">
+                  <span class="rounded-md border border-aqua/25 bg-aqua/10 px-2.5 py-0.5 font-mono text-[0.7rem] text-aqua">
+                    {study.categoryLabel}
+                  </span>
+                  <span class="font-mono text-xs text-muted">{study.location}</span>
+                </div>
+                <h4 class="mt-4 font-display text-lg font-bold text-ice">{study.title}</h4>
+              </div>
+
+              <p class="mt-3 text-sm leading-relaxed text-muted">{study.scope}</p>
+
+              <div class="mt-5 border-t border-aqua/15 pt-4">
+                <p class="font-mono text-xs text-teal">{study.highlight}</p>
+                <p class="mt-1 font-mono text-[0.72rem] text-muted">
+                  Sistem: <span class="text-ice">{study.productUsed}</span>
+                </p>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const filterRoot = document.querySelector('[data-case-filter-root]');
+  if (filterRoot) {
+    const buttons = Array.from(filterRoot.querySelectorAll<HTMLButtonElement>('[data-filter]'));
+    const cards = Array.from(filterRoot.querySelectorAll<HTMLElement>('[data-case-card]'));
+    const status = document.getElementById('case-filter-status');
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const value = btn.getAttribute('data-filter') ?? 'all';
+        let visibleCount = 0;
+
+        buttons.forEach((b) => {
+          const active = b === btn;
+          b.setAttribute('aria-pressed', String(active));
+          b.classList.toggle('border-aqua', active);
+          b.classList.toggle('bg-aqua/15', active);
+          b.classList.toggle('text-aqua', active);
+          b.classList.toggle('border-aqua/20', !active);
+          b.classList.toggle('bg-surface', !active);
+          b.classList.toggle('text-muted', !active);
+        });
+
+        cards.forEach((card) => {
+          const match = value === 'all' || card.getAttribute('data-case-card') === value;
+          card.hidden = !match;
+          if (match) visibleCount += 1;
+        });
+
+        if (status) {
+          status.textContent = `${visibleCount} vaka çalışması gösteriliyor.`;
+        }
+      });
+    });
+  }
+</script>

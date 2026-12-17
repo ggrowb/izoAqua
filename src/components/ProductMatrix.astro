@@ -1,0 +1,361 @@
+---
+import { PRODUCTS, COMPANY } from '../data/izoaqua';
+import { withBase } from '../utils/paths';
+---
+
+<section id="urunler" aria-labelledby="products-heading" class="relative border-t border-aqua/15 bg-abyss py-20 lg:py-28">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <!-- Section Header -->
+    <div class="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+      <div class="max-w-2xl">
+        <p class="tech-eyebrow">YERLİ AR-GE ÜRÜN MATRİSİ · 202 / 101 / 303</p>
+        <h2 id="products-heading" class="display-section mt-3 text-ice">
+          Yapı Tipine Özel Formüle Edilmiş Üç Çekirdek Sistem
+        </h2>
+        <p class="mt-4 text-base text-muted">
+          Mevcut beton yüzeyler, doğal taş cepheler veya şantiyede dökülen taze betonlar için
+          doğrudan Ankara Ar-Ge merkezimizde geliştirilen teknik su yalıtım ürünleri.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-3">
+        <a
+          href={withBase('/urunler/')}
+          class="inline-flex min-h-11 items-center gap-2 rounded-full border border-aqua/35 bg-surface px-5 py-2.5 text-sm font-semibold text-aqua transition-colors hover:border-aqua hover:bg-aqua/10"
+        >
+          <span>Tüm Teknik Katalog &amp; Sarfiyat Hesaplayıcı</span>
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Interactive Accessible Tablist -->
+    <div class="mt-10" data-product-comparator>
+      <div
+        role="tablist"
+        aria-label="İzoAqua ürün karşılaştırma sekmeleri"
+        class="grid gap-3 sm:grid-cols-3"
+      >
+        {
+          PRODUCTS.map((product, index) => (
+            <button
+              type="button"
+              role="tab"
+              id={`tab-product-${product.id}`}
+              aria-selected={index === 0 ? 'true' : 'false'}
+              aria-controls={`panel-product-${product.id}`}
+              tabindex={index === 0 ? 0 : -1}
+              data-product-tab={product.id}
+              class:list={[
+                'group flex min-h-20 flex-col items-start justify-between rounded-xl border p-4 text-left transition-all',
+                index === 0
+                  ? 'border-aqua bg-card shadow-[0_0_28px_-10px_rgba(0,212,255,0.45)]'
+                  : 'border-aqua/15 bg-surface/70 hover:border-aqua/40',
+              ]}
+            >
+              <span class="flex w-full items-center justify-between gap-2">
+                <span class="font-mono text-xs font-semibold tracking-wider text-aqua">
+                  {product.code}
+                </span>
+                <span class="rounded-md bg-abyss/80 px-2 py-0.5 font-mono text-[0.7rem] text-muted">
+                  {product.calculator.minRateLabel.split('(')[0].trim()}
+                </span>
+              </span>
+              <span class="mt-2 font-display text-base font-semibold text-ice">
+                {product.shortTitle}
+              </span>
+            </button>
+          ))
+        }
+      </div>
+
+      <!-- Tab Panels -->
+      <div class="mt-6">
+        {
+          PRODUCTS.map((product, index) => (
+            <div
+              role="tabpanel"
+              id={`panel-product-${product.id}`}
+              aria-labelledby={`tab-product-${product.id}`}
+              hidden={index !== 0}
+              class="lab-panel rounded-2xl p-6 sm:p-8"
+            >
+              <div class="grid gap-8 lg:grid-cols-12">
+                <!-- Left Column: Narrative & Highlights -->
+                <div class="lg:col-span-6">
+                  <div class="inline-flex items-center gap-2 rounded-full border border-teal/35 bg-teal/10 px-3 py-1 font-mono text-xs text-teal">
+                    <span>{product.category}</span>
+                  </div>
+
+                  <h3 class="mt-4 font-display text-2xl font-bold text-ice sm:text-3xl">
+                    {product.name} — <span class="text-aqua">{product.shortTitle}</span>
+                  </h3>
+                  <p class="mt-3 text-base leading-relaxed text-muted">{product.summary}</p>
+
+                  <ul class="mt-6 space-y-2.5" role="list">
+                    {product.highlights.map((item) => (
+                      <li class="flex items-start gap-3 text-sm text-ice/90">
+                        <span
+                          class="mt-1 grid size-5 shrink-0 place-items-center rounded-md border border-aqua/35 bg-aqua/10 font-mono text-[0.65rem] text-aqua"
+                          aria-hidden="true"
+                        >
+                          ✓
+                        </span>
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+
+                  {product.caution && (
+                    <div class="mt-6 rounded-xl border border-amber-400/30 bg-amber-400/8 p-4 text-xs leading-relaxed text-amber-100/90">
+                      <strong class="font-mono tracking-wider text-amber-300 uppercase">
+                        Teknik Kısıt / Uyarı:
+                      </strong>{' '}
+                      {product.caution}
+                    </div>
+                  )}
+
+                  <div class="mt-7 flex flex-wrap gap-3">
+                    <a
+                      href={withBase(`/#iletisim`)}
+                      class="inline-flex min-h-11 items-center justify-center rounded-full bg-aqua px-5 py-2.5 text-sm font-semibold text-abyss transition-colors hover:bg-aqua-soft"
+                    >
+                      {product.name} İçin Teklif Al
+                    </a>
+                    <button
+                      type="button"
+                      data-open-datasheet={product.id}
+                      class="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-aqua/35 bg-abyss/70 px-5 py-2.5 font-mono text-xs font-medium text-ice transition-colors hover:border-aqua hover:text-aqua"
+                    >
+                      <span>Teknik Bilgi Özeti</span>
+                      <span aria-hidden="true">↗</span>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Right Column: Monospace Telemetry Specs -->
+                <div class="lg:col-span-6">
+                  <div class="rounded-xl border border-aqua/20 bg-abyss/75 p-5 sm:p-6">
+                    <div class="flex items-center justify-between border-b border-aqua/15 pb-3">
+                      <span class="font-mono text-xs tracking-wider text-aqua uppercase">
+                        DOĞRULANMIŞ TEKNİK PARAMETRELER
+                      </span>
+                      <span class="font-mono text-xs text-muted">SPECS // {product.id}</span>
+                    </div>
+
+                    <dl class="mt-4 divide-y divide-aqua/10">
+                      {product.specs.map((spec) => (
+                        <div class="grid gap-1 py-3 sm:grid-cols-12 sm:items-baseline sm:gap-4">
+                          <dt class="font-mono text-xs text-muted sm:col-span-5">{spec.label}</dt>
+                          <dd class="font-mono text-sm font-medium text-ice sm:col-span-7">
+                            {spec.value}
+                          </dd>
+                        </div>
+                      ))}
+                    </dl>
+
+                    <div class="mt-5 rounded-lg border border-aqua/15 bg-surface/70 p-4">
+                      <p class="font-mono text-[0.72rem] tracking-wider text-teal uppercase">
+                        Uygulama Notları
+                      </p>
+                      <ul class="mt-2 space-y-1.5 text-xs leading-relaxed text-muted">
+                        {product.usageNotes.map((note) => (
+                          <li>• {note}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+
+    <!-- Quick Side-by-Side Semantic Comparison Table -->
+    <div class="mt-10 overflow-x-auto rounded-2xl border border-aqua/15 bg-surface/55">
+      <table class="w-full min-w-[42rem] border-collapse text-left text-sm">
+        <caption class="border-b border-aqua/15 px-6 py-4 text-left font-mono text-xs tracking-wider text-aqua uppercase">
+          İzoAqua 202 · 101 · 303 Hızlı Teknik Karşılaştırma Tablosu
+        </caption>
+        <thead>
+          <tr class="border-b border-aqua/15 bg-abyss/60 font-mono text-xs text-muted uppercase">
+            <th scope="col" class="px-6 py-3.5 font-medium">Parametre</th>
+            <th scope="col" class="px-6 py-3.5 font-semibold text-aqua">İzoAqua 202</th>
+            <th scope="col" class="px-6 py-3.5 font-semibold text-ice">İzoAqua 101</th>
+            <th scope="col" class="px-6 py-3.5 font-semibold text-teal">İzoAqua 303</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-aqua/10">
+          <tr>
+            <th scope="row" class="px-6 py-3.5 font-mono text-xs text-muted">Kullanım Amacı</th>
+            <td class="px-6 py-3.5 text-ice">Beton yüzey kristalize yalıtım</td>
+            <td class="px-6 py-3.5 text-ice">Doğal taş &amp; tarihi cephe su itici</td>
+            <td class="px-6 py-3.5 text-ice">Beton içi sıvı kristalize katkı</td>
+          </tr>
+          <tr>
+            <th scope="row" class="px-6 py-3.5 font-mono text-xs text-muted">Sarfiyat / Dozaj</th>
+            <td class="px-6 py-3.5 font-mono text-xs text-aqua">1 L ≈ 3–4 m²</td>
+            <td class="px-6 py-3.5 font-mono text-xs text-ice">1 L ≈ 5–10 m²</td>
+            <td class="px-6 py-3.5 font-mono text-xs text-teal">Çimento %1 (min. 3 kg/m³)</td>
+          </tr>
+          <tr>
+            <th scope="row" class="px-6 py-3.5 font-mono text-xs text-muted">Yoğunluk / Kürlenme</th>
+            <td class="px-6 py-3.5 font-mono text-xs text-muted">İlk etki birkaç saat · 72s kür</td>
+            <td class="px-6 py-3.5 font-mono text-xs text-muted">1,00 g/cm³ · 12 ay raf ömrü</td>
+            <td class="px-6 py-3.5 font-mono text-xs text-muted">1,10 g/cm³ · Topaklanmaz</td>
+          </tr>
+          <tr>
+            <th scope="row" class="px-6 py-3.5 font-mono text-xs text-muted">Ambalaj / Uygulama</th>
+            <td class="px-6 py-3.5 text-muted">Kullanıma hazır · Maks. 5 bar tek kat</td>
+            <td class="px-6 py-3.5 text-muted">5 L / 20 L · Şeffaf solüsyon</td>
+            <td class="px-6 py-3.5 text-muted">5 kg / 20 kg · Pozitif &amp; negatif basınç</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- Native Modal Dialog for Quick Technical Datasheet Preview -->
+<dialog id="datasheet-modal" class="izo-modal" closedby="any" aria-labelledby="datasheet-title">
+  <div class="flex items-start justify-between gap-4 border-b border-aqua/20 bg-abyss/80 px-6 py-5">
+    <div>
+      <p id="datasheet-code" class="font-mono text-xs tracking-widest text-aqua uppercase">
+        İZOAQUA 202
+      </p>
+      <h2 id="datasheet-title" class="mt-1 font-display text-xl font-bold text-ice sm:text-2xl">
+        Teknik Bilgi Özeti
+      </h2>
+    </div>
+    <form method="dialog">
+      <button
+        type="submit"
+        autofocus
+        aria-label="Teknik bilgi penceresini kapat"
+        class="inline-flex size-11 items-center justify-center rounded-lg border border-aqua/25 bg-card text-ice hover:border-aqua"
+      >
+        <svg viewBox="0 0 24 24" class="size-5" fill="none" aria-hidden="true">
+          <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+        </svg>
+      </button>
+    </form>
+  </div>
+
+  <div class="max-h-[65dvh] overflow-y-auto px-6 py-5">
+    <p id="datasheet-summary" class="text-sm leading-relaxed text-muted"></p>
+    <dl id="datasheet-specs" class="mt-5 divide-y divide-aqua/10 rounded-xl border border-aqua/15 bg-abyss/60 px-4"></dl>
+    <div id="datasheet-caution" class="mt-4 hidden rounded-lg border border-amber-400/30 bg-amber-400/10 p-3.5 text-xs text-amber-100"></div>
+  </div>
+
+  <div class="flex flex-wrap items-center justify-between gap-3 border-t border-aqua/15 bg-abyss/60 px-6 py-4">
+    <a
+      href={COMPANY.whatsappUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="inline-flex min-h-11 items-center rounded-full bg-aqua px-5 py-2 text-sm font-semibold text-abyss hover:bg-aqua-soft"
+    >
+      WhatsApp’tan Teknik Destek Al
+    </a>
+    <form method="dialog">
+      <button
+        type="submit"
+        class="inline-flex min-h-11 items-center rounded-full border border-aqua/30 px-4 py-2 text-sm font-medium text-ice hover:border-aqua"
+      >
+        Kapat
+      </button>
+    </form>
+  </div>
+</dialog>
+
+<script define:vars={{ productsData: PRODUCTS }}>
+  const root = document.querySelector('[data-product-comparator]');
+  if (root) {
+    const tabs = Array.from(root.querySelectorAll('[role="tab"]'));
+    const panels = Array.from(root.querySelectorAll('[role="tabpanel"]'));
+
+    const activateTab = (tab, moveFocus = false) => {
+      const targetId = tab.getAttribute('data-product-tab');
+      tabs.forEach((btn) => {
+        const isSelected = btn === tab;
+        btn.setAttribute('aria-selected', String(isSelected));
+        btn.setAttribute('tabindex', isSelected ? '0' : '-1');
+        btn.classList.toggle('border-aqua', isSelected);
+        btn.classList.toggle('bg-card', isSelected);
+        btn.classList.toggle('shadow-[0_0_28px_-10px_rgba(0,212,255,0.45)]', isSelected);
+        btn.classList.toggle('border-aqua/15', !isSelected);
+        btn.classList.toggle('bg-surface/70', !isSelected);
+      });
+
+      panels.forEach((panel) => {
+        panel.hidden = panel.id !== `panel-product-${targetId}`;
+      });
+
+      if (moveFocus) tab.focus();
+    };
+
+    tabs.forEach((tab, idx) => {
+      tab.addEventListener('click', () => activateTab(tab, false));
+      tab.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+          e.preventDefault();
+          activateTab(tabs[(idx + 1) % tabs.length], true);
+        } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+          e.preventDefault();
+          activateTab(tabs[(idx - 1 + tabs.length) % tabs.length], true);
+        } else if (e.key === 'Home') {
+          e.preventDefault();
+          activateTab(tabs[0], true);
+        } else if (e.key === 'End') {
+          e.preventDefault();
+          activateTab(tabs[tabs.length - 1], true);
+        }
+      });
+    });
+  }
+
+  const modal = document.getElementById('datasheet-modal');
+  const codeEl = document.getElementById('datasheet-code');
+  const titleEl = document.getElementById('datasheet-title');
+  const summaryEl = document.getElementById('datasheet-summary');
+  const specsEl = document.getElementById('datasheet-specs');
+  const cautionEl = document.getElementById('datasheet-caution');
+
+  if (modal && codeEl && titleEl && summaryEl && specsEl && cautionEl) {
+    document.querySelectorAll('[data-open-datasheet]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const id = btn.getAttribute('data-open-datasheet');
+        const product = productsData.find((p) => p.id === id);
+        if (!product) return;
+
+        codeEl.textContent = `${product.code} // TEKNİK ÖZET`;
+        titleEl.textContent = `${product.name} — ${product.shortTitle}`;
+        summaryEl.textContent = product.summary;
+
+        specsEl.replaceChildren();
+        product.specs.forEach((spec) => {
+          const row = document.createElement('div');
+          row.className = 'grid gap-1 py-2.5 sm:grid-cols-12 sm:gap-4';
+          const dt = document.createElement('dt');
+          dt.className = 'font-mono text-xs text-muted sm:col-span-5';
+          dt.textContent = spec.label;
+          const dd = document.createElement('dd');
+          dd.className = 'font-mono text-xs font-medium text-ice sm:col-span-7';
+          dd.textContent = spec.value;
+          row.append(dt, dd);
+          specsEl.append(row);
+        });
+
+        if (product.caution) {
+          cautionEl.textContent = `Teknik Kısıt: ${product.caution}`;
+          cautionEl.classList.remove('hidden');
+        } else {
+          cautionEl.classList.add('hidden');
+        }
+
+        modal.showModal();
+      });
+    });
+  }
+</script>

@@ -1,0 +1,37 @@
+---
+import { FAQS } from '../data/izoaqua';
+import { withBase } from '../utils/paths';
+---
+
+<section id="sss" aria-labelledby="faq-heading" class="relative border-t border-aqua/15 bg-surface/65 py-20 lg:py-28">
+  <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+      <div>
+        <p class="tech-eyebrow">TEKNİK SORULAR · SSS</p>
+        <h2 id="faq-heading" class="display-section mt-3 text-ice">
+          Nano-Kristalize Sistem Hakkında Merak Edilenler
+        </h2>
+      </div>
+      <a
+        href={withBase('/urunler/#sarfiyat-hesaplayici')}
+        class="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-lg border border-aqua/25 bg-card/80 px-4 py-2 font-mono text-xs text-aqua transition-colors hover:border-aqua"
+      >
+        <span>Sarfiyat Hesaplayıcıyı Aç</span>
+        <span aria-hidden="true">→</span>
+      </a>
+    </div>
+
+    <div class="mt-10 space-y-3.5">
+      {
+        FAQS.map((item, idx) => (
+          <details class="izo-faq scroll-reveal" name="izoaqua-faq" open={idx === 0}>
+            <summary>{item.question}</summary>
+            <div class="border-t border-aqua/10 px-6 pt-4 pb-6 text-sm leading-relaxed text-muted sm:text-base">
+              <p>{item.answer}</p>
+            </div>
+          </details>
+        ))
+      }
+    </div>
+  </div>
+</section>

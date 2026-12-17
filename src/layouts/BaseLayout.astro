@@ -1,0 +1,162 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { COMPANY } from '../data/izoaqua';
+import { withBase, absoluteUrl } from '../utils/paths';
+
+interface Props {
+  title: string;
+  description: string;
+  canonicalPath?: string;
+}
+
+const {
+  title,
+  description,
+  canonicalPath = '/',
+} = Astro.props;
+
+const canonicalUrl = absoluteUrl(canonicalPath);
+const ogImageUrl = absoluteUrl('/images/og-izoaqua.png');
+
+const localBusinessSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'LocalBusiness',
+  name: COMPANY.name,
+  alternateName: COMPANY.mapsName,
+  url: canonicalUrl,
+  image: ogImageUrl,
+  telephone: COMPANY.primaryPhoneDisplay,
+  email: COMPANY.email,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: 'Emniyet Mahallesi, Yeni Çiftlik Caddesi No: 9',
+    addressLocality: 'Yenimahalle',
+    addressRegion: 'Ankara',
+    postalCode: '06170',
+    addressCountry: 'TR',
+  },
+  areaServed: {
+    '@type': 'City',
+    name: 'Ankara',
+  },
+  openingHoursSpecification: [
+    {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+      opens: '09:00',
+      closes: '18:00',
+    },
+  ],
+  aggregateRating: {
+    '@type': 'AggregateRating',
+    ratingValue: COMPANY.googleRating,
+    reviewCount: COMPANY.googleReviewCount,
+    bestRating: '5',
+  },
+  sameAs: COMPANY.socials.map((s) => s.href),
+};
+---
+
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#06111B" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
+
+    <!-- Open Graph / Social -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="tr_TR" />
+    <meta property="og:site_name" content={COMPANY.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="675" />
+    <meta property="og:image:alt" content="İzoAqua — Nano Kristalize Su Yalıtımı, Ankara" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+
+    <!-- Google Fonts (full Turkish latin-ext support) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <script type="application/ld+json" set:html={JSON.stringify(localBusinessSchema)} />
+  </head>
+  <body class="bg-abyss text-ice antialiased selection:bg-aqua/25 selection:text-ice">
+    <a href="#icerik" class="skip-link visually-hidden">Ana içeriğe atla</a>
+    <div id="scroll-progress" class="scroll-progress-bar" aria-hidden="true"></div>
+
+    <Header />
+
+    <main>
+      <slot />
+    </main>
+
+    <Footer />
+
+    <!-- Progressive fallbacks for Scroll Progress & Dialog light-dismiss (Modern Web Guidance) -->
+    <script>
+      if (
+        !CSS.supports('animation-timeline', 'scroll()') &&
+        window.matchMedia('(prefers-reduced-motion: no-preference)').matches
+      ) {
+        const bar = document.getElementById('scroll-progress');
+        if (bar) {
+          let ticking = false;
+          const update = () => {
+            const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+            const ratio = scrollable > 0 ? Math.min(1, Math.max(0, window.scrollY / scrollable)) : 0;
+            bar.style.transform = `scaleX(${ratio})`;
+            ticking = false;
+          };
+          window.addEventListener(
+            'scroll',
+            () => {
+              if (!ticking) {
+                ticking = true;
+                requestAnimationFrame(update);
+              }
+            },
+            { passive: true },
+          );
+          update();
+        }
+      }
+
+      if (!('closedBy' in HTMLDialogElement.prototype)) {
+        const isOutside = (e: PointerEvent, dialog: HTMLDialogElement) => {
+          const rect = dialog.getBoundingClientRect();
+          return (
+            e.clientX < rect.left ||
+            e.clientX > rect.right ||
+            e.clientY < rect.top ||
+            e.clientY > rect.bottom
+          );
+        };
+        document.querySelectorAll<HTMLDialogElement>('dialog[closedby="any"]').forEach((dialog) => {
+          let pressedOutside = false;
+          dialog.addEventListener('pointerdown', (e) => {
+            pressedOutside = isOutside(e, dialog);
+          });
+          dialog.addEventListener('pointerup', (e) => {
+            if (pressedOutside && isOutside(e, dialog)) dialog.close();
+          });
+        });
+      }
+    </script>
+  </body>
+</html>

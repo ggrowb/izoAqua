@@ -1,0 +1,352 @@
+---
+import { COMPANY, SERVICES } from '../data/izoaqua';
+---
+
+<section
+  id="iletisim"
+  aria-labelledby="contact-heading"
+  class="relative border-t border-aqua/15 bg-abyss py-20 lg:py-28"
+>
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="max-w-2xl">
+      <p class="tech-eyebrow">ÜCRETSİZ KEŞİF &amp; TEKNİK DANIŞMANLIK · ANKARA</p>
+      <h2 id="contact-heading" class="display-section mt-3 text-ice">
+        Projeniz İçin Yerinde Keşif Planlayın
+      </h2>
+      <p class="mt-4 text-base text-muted">
+        Formu doldurarak WhatsApp veya e-posta üzerinden teknik ekibimize doğrudan ulaşın; Ankara
+        geneli ücretsiz keşif ve net uygulama planı oluşturalım.
+      </p>
+    </div>
+
+    <div class="mt-12 grid gap-8 lg:grid-cols-12">
+      <!-- Left: Accessible Quote Request Form (Modern Web Guidance) -->
+      <div class="lab-panel rounded-2xl p-6 sm:p-8 lg:col-span-6">
+        <h3 class="font-display text-xl font-bold text-ice">Ücretsiz Keşif &amp; Teklif Formu</h3>
+        <p class="mt-1 text-sm text-muted">
+          Zorunlu alanlar <span aria-hidden="true" class="text-aqua">*</span> ile işaretlenmiştir.
+        </p>
+
+        <form id="izoaqua-quote-form" class="mt-6 space-y-5" novalidate>
+          <div>
+            <label for="q-name" class="mb-1.5 block text-sm font-medium text-ice">
+              Ad Soyad <span aria-hidden="true" class="text-aqua">*</span>
+            </label>
+            <input
+              type="text"
+              id="q-name"
+              name="name"
+              required
+              autocomplete="name"
+              enterkeyhint="next"
+              maxlength="100"
+              placeholder="Örn. Ahmet Yılmaz"
+              aria-describedby="q-name-error"
+              class="izo-input"
+            />
+            <p id="q-name-error" class="mt-1.5 hidden text-xs text-rose-300"></p>
+          </div>
+
+          <div class="grid gap-5 sm:grid-cols-2">
+            <div>
+              <label for="q-phone" class="mb-1.5 block text-sm font-medium text-ice">
+                Telefon Numaranız <span aria-hidden="true" class="text-aqua">*</span>
+              </label>
+              <input
+                type="tel"
+                id="q-phone"
+                name="phone"
+                required
+                inputmode="tel"
+                autocomplete="tel"
+                enterkeyhint="next"
+                placeholder="05XX XXX XX XX"
+                aria-describedby="q-phone-error"
+                class="izo-input"
+              />
+              <p id="q-phone-error" class="mt-1.5 hidden text-xs text-rose-300"></p>
+            </div>
+
+            <div>
+              <label for="q-district" class="mb-1.5 block text-sm font-medium text-ice">
+                İlçe / Şehir
+              </label>
+              <input
+                type="text"
+                id="q-district"
+                name="district"
+                autocomplete="address-level2"
+                enterkeyhint="next"
+                placeholder="Örn. Yenimahalle / Ankara"
+                class="izo-input"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label for="q-service" class="mb-1.5 block text-sm font-medium text-ice">
+              Uygulama veya Ürün Talebi <span aria-hidden="true" class="text-aqua">*</span>
+            </label>
+            <select
+              id="q-service"
+              name="service"
+              required
+              aria-describedby="q-service-error"
+              class="izo-input"
+            >
+              <option value="">Seçiniz...</option>
+              {SERVICES.map((service) => <option value={service.title}>{service.title}</option>)}
+              <option value="İzoAqua 202 — Kristalize Beton Yüzey Yalıtımı">
+                Ürün: İzoAqua 202 (Beton Yüzey)
+              </option>
+              <option value="İzoAqua 101 — Şeffaf Doğal Taş Su İtici">
+                Ürün: İzoAqua 101 (Doğal Taş &amp; Cephe)
+              </option>
+              <option value="İzoAqua 303 — Beton İçi Sıvı Kristalize Katkı">
+                Ürün: İzoAqua 303 (Beton Katkısı)
+              </option>
+            </select>
+            <p id="q-service-error" class="mt-1.5 hidden text-xs text-rose-300"></p>
+          </div>
+
+          <div>
+            <label for="q-notes" class="mb-1.5 block text-sm font-medium text-ice">
+              Proje Detayı &amp; Tahmini Alan (m² / m³)
+            </label>
+            <textarea
+              id="q-notes"
+              name="notes"
+              rows="4"
+              enterkeyhint="done"
+              placeholder="Sızıntı bölgesi, yüzey tipi ve tahmini metraj bilgisini yazabilirsiniz..."
+              class="izo-input min-h-28 resize-y"
+            ></textarea>
+          </div>
+
+          <div class="flex flex-col gap-3 pt-1 sm:flex-row">
+            <button
+              type="submit"
+              data-channel="whatsapp"
+              class="inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-full bg-aqua px-6 py-3 text-sm font-semibold text-abyss shadow-[0_0_24px_-4px_rgba(0,212,255,0.5)] transition-colors hover:bg-aqua-soft"
+            >
+              <span>WhatsApp ile Keşif Talebi Gönder</span>
+            </button>
+            <button
+              type="button"
+              id="q-email-submit"
+              class="inline-flex min-h-12 items-center justify-center rounded-full border border-aqua/35 bg-abyss/80 px-5 py-3 text-sm font-semibold text-ice transition-colors hover:border-aqua hover:text-aqua"
+            >
+              E-posta Hazırla
+            </button>
+          </div>
+
+          <div
+            id="q-status"
+            role="status"
+            aria-live="polite"
+            class="hidden rounded-xl border border-teal/40 bg-teal/12 p-4 text-sm text-ice"
+          ></div>
+        </form>
+      </div>
+
+      <!-- Right: Verified Direct Channels + Embedded Ankara Map -->
+      <div class="flex flex-col gap-6 lg:col-span-6">
+        <div class="lab-panel rounded-2xl p-6 sm:p-7">
+          <p class="font-mono text-xs tracking-wider text-aqua uppercase">DOĞRUDAN İLETİŞİM KANALLARI</p>
+
+          <dl class="mt-5 grid gap-5 sm:grid-cols-2">
+            <div class="rounded-xl border border-aqua/15 bg-abyss/70 p-4">
+              <dt class="font-mono text-[0.7rem] text-muted uppercase">Birincil Hat &amp; WhatsApp</dt>
+              <dd class="mt-1.5">
+                <a
+                  href={COMPANY.primaryPhoneHref}
+                  class="font-mono text-base font-semibold text-aqua hover:underline"
+                >
+                  {COMPANY.primaryPhoneDisplay}
+                </a>
+              </dd>
+            </div>
+
+            <div class="rounded-xl border border-aqua/15 bg-abyss/70 p-4">
+              <dt class="font-mono text-[0.7rem] text-muted uppercase">İkincil İletişim Hattı</dt>
+              <dd class="mt-1.5">
+                <a
+                  href={COMPANY.secondaryPhoneHref}
+                  class="font-mono text-base font-semibold text-ice hover:text-aqua"
+                >
+                  {COMPANY.secondaryPhoneDisplay}
+                </a>
+              </dd>
+            </div>
+
+            <div class="rounded-xl border border-aqua/15 bg-abyss/70 p-4">
+              <dt class="font-mono text-[0.7rem] text-muted uppercase">E-posta</dt>
+              <dd class="mt-1.5">
+                <a
+                  href={COMPANY.emailHref}
+                  class="font-mono text-sm font-medium text-ice hover:text-aqua"
+                >
+                  {COMPANY.email}
+                </a>
+              </dd>
+            </div>
+
+            <div class="rounded-xl border border-aqua/15 bg-abyss/70 p-4">
+              <dt class="font-mono text-[0.7rem] text-muted uppercase">Çalışma Saatleri</dt>
+              <dd class="mt-1.5 text-sm text-ice">
+                <span class="block">{COMPANY.hoursWeekday}</span>
+                <span class="block text-xs text-muted">{COMPANY.hoursWeekend}</span>
+              </dd>
+            </div>
+          </dl>
+
+          <div class="mt-5 rounded-xl border border-aqua/15 bg-abyss/70 p-4">
+            <p class="font-mono text-[0.7rem] text-muted uppercase">Merkez Ofis &amp; Harita Konumu</p>
+            <p class="mt-1.5 text-sm font-medium text-ice">{COMPANY.officeAddress}</p>
+            <p class="mt-1 text-xs text-muted">
+              Google Haritalar Konumu: {COMPANY.mapsPinAddress}
+            </p>
+            <div class="mt-3 flex flex-wrap gap-3">
+              <a
+                href={COMPANY.mapsDirectionsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex min-h-10 items-center gap-1.5 font-mono text-xs text-aqua hover:underline"
+              >
+                <span>Google Haritalar’da Yol Tarifi Al</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Lazy-Loaded Accessible Embedded Google Map -->
+        <div class="overflow-hidden rounded-2xl border border-aqua/20 bg-surface">
+          <div class="flex items-center justify-between border-b border-aqua/15 px-4 py-2.5 font-mono text-[0.72rem] text-muted">
+            <span>KONUM // YENİMAHALLE · ANKARA</span>
+            <span class="text-aqua">AOÇ / CUMHURBAŞKANLIĞI BLV.</span>
+          </div>
+          <iframe
+            title="İzoAqua Yenimahalle Ankara konum haritası"
+            src={COMPANY.mapsEmbedUrl}
+            width="600"
+            height="320"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            class="block h-72 w-full border-0 sm:h-80"
+          ></iframe>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script define:vars={{ emailTarget: COMPANY.email }}>
+  const form = document.getElementById('izoaqua-quote-form');
+  const emailBtn = document.getElementById('q-email-submit');
+  const statusEl = document.getElementById('q-status');
+
+  if (form && statusEl) {
+    const requiredFields = [
+      {
+        input: document.getElementById('q-name'),
+        error: document.getElementById('q-name-error'),
+        message: 'Lütfen adınızı ve soyadınızı girin.',
+      },
+      {
+        input: document.getElementById('q-phone'),
+        error: document.getElementById('q-phone-error'),
+        message: 'Lütfen ulaşabileceğimiz geçerli bir telefon numarası girin.',
+      },
+      {
+        input: document.getElementById('q-service'),
+        error: document.getElementById('q-service-error'),
+        message: 'Lütfen ilgilendiğiniz uygulama veya ürünü seçin.',
+      },
+    ];
+
+    const validateField = (item) => {
+      if (!item.input || !item.error) return true;
+      const val = item.input.value.trim();
+      const ok = val.length > 0 && (item.input.id !== 'q-phone' || val.replace(/\D/g, '').length >= 10);
+      if (!ok) {
+        item.input.setAttribute('aria-invalid', 'true');
+        item.error.textContent = item.message;
+        item.error.classList.remove('hidden');
+        return false;
+      }
+      item.input.removeAttribute('aria-invalid');
+      item.error.textContent = '';
+      item.error.classList.add('hidden');
+      return true;
+    };
+
+    // Validate on blur (if edited), clear error immediately on input (Modern Web Guidance)
+    requiredFields.forEach((item) => {
+      if (!item.input) return;
+      item.input.addEventListener('blur', () => {
+        if (item.input.value.trim().length > 0 || item.input.getAttribute('aria-invalid') === 'true') {
+          validateField(item);
+        }
+      });
+      item.input.addEventListener('input', () => {
+        if (item.input.getAttribute('aria-invalid') === 'true') {
+          validateField(item);
+        }
+      });
+    });
+
+    const buildSummary = () => {
+      const data = new FormData(form);
+      const name = String(data.get('name') || '').trim();
+      const phone = String(data.get('phone') || '').trim();
+      const district = String(data.get('district') || '').trim() || 'Belirtilmedi';
+      const service = String(data.get('service') || '').trim();
+      const notes = String(data.get('notes') || '').trim() || 'Belirtilmedi';
+      return {
+        name,
+        phone,
+        district,
+        service,
+        notes,
+        text: `Merhaba İzoAqua, ücretsiz keşif ve teklif talep ediyorum.\nAd Soyad: ${name}\nTelefon: ${phone}\nİlçe/Şehir: ${district}\nHizmet/Ürün: ${service}\nDetay: ${notes}`,
+      };
+    };
+
+    const validateAll = () => {
+      let firstInvalid = null;
+      requiredFields.forEach((item) => {
+        const ok = validateField(item);
+        if (!ok && !firstInvalid) firstInvalid = item.input;
+      });
+      if (firstInvalid) {
+        firstInvalid.focus();
+        return false;
+      }
+      return true;
+    };
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!validateAll()) return;
+      const summary = buildSummary();
+      const waUrl = `https://wa.me/905348860963?text=${encodeURIComponent(summary.text)}`;
+      statusEl.textContent =
+        'Keşif talebiniz hazırlandı. WhatsApp penceresi yeni sekmede açılıyor; açılmazsa doğrudan +90 534 886 09 63 hattından ulaşabilirsiniz.';
+      statusEl.classList.remove('hidden');
+      window.open(waUrl, '_blank', 'noopener,noreferrer');
+    });
+
+    if (emailBtn) {
+      emailBtn.addEventListener('click', () => {
+        if (!validateAll()) return;
+        const summary = buildSummary();
+        const subject = `İzoAqua Ücretsiz Keşif Talebi — ${summary.service}`;
+        const mailto = `mailto:${emailTarget}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(summary.text)}`;
+        statusEl.textContent = `E-posta taslağı ${emailTarget} adresi için hazırlandı.`;
+        statusEl.classList.remove('hidden');
+        window.location.href = mailto;
+      });
+    }
+  }
+</script>
